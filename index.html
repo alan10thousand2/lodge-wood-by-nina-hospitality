@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>九龍旺角薈賢居 · 完整資訊 (側邊欄)</title>
+    <style>
+      /* ----- 全局重置 ----- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        background: #f5f2ed;
+        color: #2d2a24;
+        line-height: 1.6;
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* ===== 側邊欄 ===== */
+      .sidebar {
+        width: 280px;
+        background: #1e1a16;
+        color: #e8ddd0;
+        padding: 1.2rem 0.8rem 2rem;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        overflow-y: auto;
+        box-shadow: 2px 0 12px rgba(0, 0, 0, 0.2);
+        z-index: 100;
+        scrollbar-width: thin;
+        scrollbar-color: #5a4c3e #2d241e;
+      }
+      .sidebar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .sidebar::-webkit-scrollbar-track {
+        background: #2d241e;
+      }
+      .sidebar::-webkit-scrollbar-thumb {
+        background: #7a6a5a;
+        border-radius: 4px;
+      }
+
+      .sidebar-brand {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #e8d5b8;
+        padding: 0.5rem 0.8rem 1rem;
+        border-bottom: 1px solid #3d332b;
+        margin-bottom: 0.8rem;
+        letter-spacing: 1px;
+      }
+      .sidebar-brand small {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 300;
+        color: #b8a898;
+        margin-top: 0.2rem;
+      }
+
+      /* 選單按鈕 (一般) */
+      .side-btn {
+        background: transparent;
+        border: none;
+        color: #cbc0b4;
+        padding: 0.5rem 0.8rem;
+        margin: 0.1rem 0;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: inherit;
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .side-btn:hover {
+        background: #3d332b;
+        color: #f0e8df;
+      }
+      .side-btn.active {
+        background: #b8a088;
+        color: #1e1a16;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      }
+
+      /* 子按鈕 (縮排) */
+      .side-btn.sub {
+        padding-left: 1.6rem;
+        font-size: 0.8rem;
+        font-weight: 400;
+        opacity: 0.85;
+        border-left: 2px solid #3d332b;
+        margin-left: 0.4rem;
+        width: calc(100% - 0.4rem);
+      }
+      .side-btn.sub::before {
+        content: "▸ ";
+        font-size: 0.7rem;
+        opacity: 0.6;
+      }
+      .side-btn.sub.active {
+        background: #6f5e4e;
+        color: #f5efe8;
+        opacity: 1;
+        border-left-color: #b8a088;
+      }
+
+      /* 分隔線 (視覺群組) */
+      .side-divider {
+        color: #5a4c3e;
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+        padding: 0.6rem 0.8rem 0.2rem;
+        border-top: 1px solid #2d241e;
+        margin-top: 0.4rem;
+        text-transform: uppercase;
+      }
+      .side-divider:first-of-type {
+        border-top: none;
+        margin-top: 0;
+      }
+
+      /* ===== 主內容區 ===== */
+      .main-container {
+        flex: 1;
+        padding: 2rem 2.2rem;
+        background: #faf8f5;
+        max-width: calc(100vw - 280px);
+        min-height: 100vh;
+      }
+
+      /* 所有區塊預設隱藏 */
+      .section {
+        display: none;
+        animation: fadeUp 0.3s ease;
+      }
+      .section.active {
+        display: block;
+      }
+
+      @keyframes fadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ----- 內容卡片樣式 (與之前相同) ----- */
+      .section-title {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #2d241e;
+        border-left: 6px solid #b8a088;
+        padding-left: 1rem;
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.5px;
+      }
+      .section-title small {
+        font-size: 1rem;
+        font-weight: 400;
+        color: #7a6a5a;
+        margin-left: 0.8rem;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.2rem;
+        margin: 1.2rem 0;
+      }
+      .card-grid .card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 1.2rem 1.4rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        border: 1px solid #ede8e0;
+        transition: 0.2s;
+      }
+      .card-grid .card:hover {
+        border-color: #d6cdc0;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      }
+      .card-grid .card h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #3d332b;
+        margin-bottom: 0.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .card-grid .card h3 .badge {
+        font-size: 0.65rem;
+        background: #e8e0d6;
+        color: #4d3f34;
+        padding: 0.1rem 0.6rem;
+        border-radius: 30px;
+        font-weight: 400;
+      }
+      .card-grid .card p {
+        color: #4d443b;
+        font-size: 0.92rem;
+        margin: 0.2rem 0 0.1rem;
+      }
+      .card-grid .card .detail-list {
+        margin-top: 0.4rem;
+        padding-left: 1.2rem;
+        color: #5a4c3e;
+        font-size: 0.88rem;
+        list-style: disc;
+      }
+      .card-grid .card .detail-list li {
+        margin-bottom: 0.15rem;
+      }
+
+      .info-list {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 1.4rem 2rem;
+        border: 1px solid #ede8e0;
+        margin: 0.8rem 0;
+      }
+      .info-list li {
+        list-style: none;
+        padding: 0.4rem 0;
+        border-bottom: 1px dashed #f0ebe4;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem 1rem;
+      }
+      .info-list li:last-child {
+        border-bottom: none;
+      }
+      .info-list .label {
+        font-weight: 600;
+        color: #3d332b;
+        min-width: 110px;
+      }
+      .info-list .value {
+        color: #4d443b;
+      }
+
+      .tag {
+        display: inline-block;
+        background: #ede8e0;
+        padding: 0.1rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        color: #4d3f34;
+        margin: 0.1rem 0.2rem;
+      }
+
+      .contact-block {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem 3rem;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 1.6rem 2rem;
+        border: 1px solid #ede8e0;
+        margin-top: 0.8rem;
+      }
+      .contact-block .item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1rem;
+      }
+      .contact-block .item .emoji {
+        font-size: 1.3rem;
+      }
+      .contact-block .item .val {
+        font-weight: 500;
+        color: #2d241e;
+      }
+
+      .text-muted {
+        color: #7a6a5a;
+        font-size: 0.9rem;
+      }
+
+      hr {
+        margin: 1.6rem 0;
+        border: none;
+        border-top: 1px solid #ede8e0;
+      }
+
+      /* 響應式：小屏幕側邊欄折疊 */
+      @media (max-width: 820px) {
+        body {
+          flex-direction: column;
+        }
+        .sidebar {
+          width: 100%;
+          height: auto;
+          position: relative;
+          padding: 0.6rem 0.8rem;
+          flex-direction: row;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          overflow-y: hidden;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+          gap: 0.2rem;
+          scrollbar-width: thin;
+        }
+        .sidebar-brand {
+          display: none;
+        }
+        .side-btn {
+          white-space: nowrap;
+          padding: 0.3rem 0.7rem;
+          font-size: 0.75rem;
+          width: auto;
+          flex-shrink: 0;
+        }
+        .side-btn.sub {
+          padding-left: 0.5rem;
+          margin-left: 0;
+          border-left: none;
+          width: auto;
+          font-size: 0.7rem;
+        }
+        .side-btn.sub::before {
+          content: "• ";
+        }
+        .side-divider {
+          display: none;
+        }
+        .main-container {
+          max-width: 100%;
+          padding: 1.2rem 1rem;
+        }
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+        .info-list {
+          padding: 1rem 1.2rem;
+        }
+        .contact-block {
+          flex-direction: column;
+          gap: 0.8rem;
+          padding: 1.2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .side-btn {
+          font-size: 0.7rem;
+          padding: 0.2rem 0.5rem;
+        }
+        .section-title {
+          font-size: 1.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== 側邊欄 ===== -->
+    <nav class="sidebar" id="sidebarNav">
+      <div class="sidebar-brand">
+        🏨 薈賢居
+        <small>旺角 · Lodgewood</small>
+      </div>
+      <!-- 菜單將由 JavaScript 動態生成 -->
+      <div id="sideMenuContainer"></div>
+    </nav>
+
+    <!-- ===== 主內容 ===== -->
+    <main class="main-container" id="mainContent">
+      <!-- ========================================================= -->
+      <!-- 1. 酒店概覽 -->
+      <section class="section" id="sec-overview">
+        <h2 class="section-title">🏨 酒店概覽</h2>
+        <div class="info-list">
+          <li>
+            <span class="label">正式名稱</span
+            ><span class="value"
+              >旺角薈賢居（Lodgewood by Nina Hospitality Mong Kok）</span
+            >
+          </li>
+          <li>
+            <span class="label">星級</span
+            ><span class="value">四星級精品酒店</span>
+          </li>
+          <li>
+            <span class="label">管理集團</span
+            ><span class="value"
+              >如心酒店集團（Nina Hospitality）旗下「薈賢居」品牌</span
+            >
+          </li>
+          <li>
+            <span class="label">開業與裝修</span
+            ><span class="value">2013 年 4 月開業，2023 年完成裝修</span>
+          </li>
+          <li>
+            <span class="label">物業類型</span
+            ><span class="value"
+              >精品酒店，同時是如心酒店集團「薈賢居」品牌首個精品服務式住宅項目</span
+            >
+          </li>
+        </div>
+        <p class="text-muted" style="margin-top: 0.6rem">
+          📍 坐落於旺角繁華地帶，融合時尚設計與便利生活機能。
+        </p>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 2. 位置與交通 -->
+      <section class="section" id="sec-location">
+        <h2 class="section-title">📍 位置與交通</h2>
+        <div class="info-list">
+          <li>
+            <span class="label">地址</span
+            ><span class="value">九龍旺角廣東道 1131 號</span>
+          </li>
+          <li>
+            <span class="label">港鐵</span
+            ><span class="value">距離旺角港鐵站約 5–8 分鐘步程</span>
+          </li>
+          <li>
+            <span class="label">機場</span
+            ><span class="value">距離香港國際機場約 45 分鐘車程</span>
+          </li>
+          <li>
+            <span class="label">周邊環境</span
+            ><span class="value"
+              >坐落於旺角繁華地段，周邊購物、娛樂方便，臨近多個社區景點</span
+            >
+          </li>
+        </div>
+        <div
+          style="
+            margin-top: 0.8rem;
+            background: #ede8e0;
+            border-radius: 10px;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            color: #3d332b;
+          "
+        >
+          🚇 交通樞紐：鄰近旺角站，步行可達，往返港九各區便捷。
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 3. 客房與套房 -->
+      <section class="section" id="sec-rooms">
+        <h2 class="section-title">🛏️ 客房與套房</h2>
+        <div class="info-list">
+          <li>
+            <span class="label">客房總數</span
+            ><span class="value">87 間設計時尚的客房與套房</span>
+          </li>
+          <li>
+            <span class="label">雙人房（雙人床）</span
+            ><span class="value">42 間，面積約 23 ㎡</span>
+          </li>
+          <li>
+            <span class="label">雙人房（單人床）</span
+            ><span class="value">29 間，位於較高樓層</span>
+          </li>
+          <li>
+            <span class="label">三人房</span
+            ><span class="value">12 間，面積約 32 ㎡，備有特大床和沙發床</span>
+          </li>
+          <li>
+            <span class="label">套房</span
+            ><span class="value">4 間，面積 47–54 ㎡，位於較高樓層</span>
+          </li>
+          <li>
+            <span class="label">特色房型</span
+            ><span class="value"
+              >面積最大的
+              <strong>k.suite</strong> 套房設有私人按摩池（Jacuzzi）</span
+            >
+          </li>
+          <li>
+            <span class="label">房內設施</span
+            ><span class="value"
+              >免費
+              Wi-Fi、免費茶點、房內保險箱、茶/咖啡沖泡設備、電視、吹風機、衛浴用品等</span
+            >
+          </li>
+        </div>
+        <div
+          style="
+            margin-top: 0.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+          "
+        >
+          <span class="tag">🛋️ 特大床</span>
+          <span class="tag">🛁 私人按摩池</span>
+          <span class="tag">📶 免費 Wi-Fi</span>
+          <span class="tag">☕ 咖啡設備</span>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 4. 設施 (總覽) -->
+      <section class="section" id="sec-facilities">
+        <h2 class="section-title">🛎️ 設施 <small>硬體 · 空間 · 設備</small></h2>
+        <p class="text-muted" style="margin-bottom: 1rem">
+          酒店提供多元化的設施，滿足商務與休閒需求。
+        </p>
+
+        <div class="card-grid">
+          <div class="card" id="fac-business">
+            <h3>🏢 商務中心</h3>
+            <p>配備會議設備、高速網絡及辦公空間，適合商務旅客處理公務。</p>
+          </div>
+          <div class="card" id="fac-parking">
+            <h3>🅿️ 停車場</h3>
+            <p>
+              設有停車位，自駕住客可享便捷泊車服務（需額外收費，詳情請洽前台）。
+            </p>
+          </div>
+          <div class="card" id="fac-forex">
+            <h3>💱 外幣兌換</h3>
+            <p>前台提供外幣兌換服務，方便國際旅客兌換當地貨幣。</p>
+          </div>
+          <div class="card" id="fac-travel">
+            <h3>🧳 旅遊櫃檯</h3>
+            <p>專業旅遊諮詢，協助規劃行程、景點推薦及票務預訂。</p>
+          </div>
+          <div class="card" id="fac-express">
+            <h3>⚡ 特快退房</h3>
+            <p>簡化退房流程，節省寶貴時間，讓您從容離店。</p>
+          </div>
+          <div class="card" id="fac-borrow">
+            <h3>🔌 物品借用</h3>
+            <p>免費借用轉換插頭等旅行必備用品，貼心周到。</p>
+          </div>
+          <div class="card" id="fac-connecting">
+            <h3>🚪 相連房間</h3>
+            <p>設有相連房型，適合家庭或團體旅客，方便互通。</p>
+          </div>
+          <div class="card" id="fac-nonsmoke">
+            <h3>🚭 非吸菸客房</h3>
+            <p>全館提供非吸菸客房，確保清新舒適的住宿環境。</p>
+          </div>
+          <div class="card" id="fac-accessible">
+            <h3>♿ 無障礙設施</h3>
+            <p>
+              完善無障礙設計，包括大堂通道、客房、洗手間、會議室、停車位及升降機。
+            </p>
+            <ul class="detail-list">
+              <li>無障礙客房</li>
+              <li>無障礙公共洗手間</li>
+              <li>無障礙會議室</li>
+              <li>無障礙停車位</li>
+              <li>升降機裝有廣播系統或點字按鈕</li>
+            </ul>
+          </div>
+        </div>
+        <p class="text-muted" style="margin-top: 0.4rem">
+          ※ 部分設施需提前預約或視供應情況而定，詳情請向酒店查詢。
+        </p>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 5. 服務 (總覽) -->
+      <section class="section" id="sec-services">
+        <h2 class="section-title">🛎️ 服務 <small>款待 · 協助 · 便利</small></h2>
+        <p class="text-muted" style="margin-bottom: 1rem">
+          專業團隊提供細緻服務，讓每位住客感受賓至如歸。
+        </p>
+
+        <div class="card-grid">
+          <div class="card" id="svc-business">
+            <h3>🏢 商務中心</h3>
+            <p>提供秘書服務、文件列印、會議安排等，助您高效完成工作。</p>
+          </div>
+          <div class="card" id="svc-forex">
+            <h3>💱 外幣兌換</h3>
+            <p>即時匯率兌換，方便快捷，免除出門兌換的煩惱。</p>
+          </div>
+          <div class="card" id="svc-laundry">
+            <h3>👕 洗衣服務</h3>
+            <p>專業乾洗及水洗服務，當日送回，保持衣著整潔。</p>
+          </div>
+          <div class="card" id="svc-travel">
+            <h3>🧳 旅遊櫃檯</h3>
+            <p>提供地圖、交通資訊、景點門票代購及行程建議。</p>
+          </div>
+          <div class="card" id="svc-express">
+            <h3>⚡ 特快退房</h3>
+            <p>提前結算帳單，零等候退房，趕飛機或會議更從容。</p>
+          </div>
+          <div class="card" id="svc-borrow">
+            <h3>🔌 物品借用</h3>
+            <p>轉換插頭、充電器、熨斗等物品免費借用，一應俱全。</p>
+          </div>
+          <div class="card" id="svc-broadcast">
+            <h3>📢 廣播系統</h3>
+            <p>升降機內設廣播系統，提供樓層及安全提示，兼顧視障人士需求。</p>
+          </div>
+        </div>
+        <p class="text-muted" style="margin-top: 0.4rem">
+          ※ 服務項目可能因營運調整而變動，建議入住前與酒店確認。
+        </p>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 6. 入住政策與實用信息 -->
+      <section class="section" id="sec-policy">
+        <h2 class="section-title">📋 入住政策與實用信息</h2>
+        <div class="info-list">
+          <li>
+            <span class="label">入住時間</span
+            ><span class="value">14:00 後</span>
+          </li>
+          <li>
+            <span class="label">退房時間</span
+            ><span class="value">12:00 前</span>
+          </li>
+          <li>
+            <span class="label">兒童政策</span
+            ><span class="value">0–11 歲兒童可免費入住（不加床）</span>
+          </li>
+          <li>
+            <span class="label">寵物政策</span
+            ><span class="value">❌ 不可攜帶寵物</span>
+          </li>
+          <li>
+            <span class="label">按金</span
+            ><span class="value">固定押金 HK$500（以信用卡或現金支付）</span>
+          </li>
+          <li>
+            <span class="label">禁煙政策</span
+            ><span class="value">🚭 酒店內嚴禁吸煙</span>
+          </li>
+          <li>
+            <span class="label">一次性塑膠用品</span
+            ><span class="value"
+              >自 2024 年 4 月 22 日起，酒店不再免費提供一次性塑料用品</span
+            >
+          </li>
+          <li>
+            <span class="label">酒店住宿稅</span
+            ><span class="value"
+              >自 2025 年 1 月 1 日起，恢復徵收稅率
+              <strong>3%</strong> 的酒店住宿稅</span
+            >
+          </li>
+        </div>
+        <div
+          style="
+            margin-top: 0.8rem;
+            background: #f0ebe4;
+            border-radius: 10px;
+            padding: 0.8rem 1.4rem;
+            font-size: 0.9rem;
+          "
+        >
+          💡 小提醒：建議提前預訂，並確認最新政策，以確保住宿體驗順利。
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 7. 聯繫方式 -->
+      <section class="section" id="sec-contact">
+        <h2 class="section-title">📞 聯繫方式</h2>
+        <div class="contact-block">
+          <div class="item">
+            <span class="emoji">📞</span> 電話：<span class="val"
+              >+852-3968-7777</span
+            >
+          </div>
+          <div class="item">
+            <span class="emoji">📠</span> 傳真：<span class="val"
+              >+852-3968-7788</span
+            >
+          </div>
+          <div class="item">
+            <span class="emoji">✉️</span> 電郵：<span class="val"
+              >info.mk@ninahotelgroup.com</span
+            >
+          </div>
+        </div>
+        <p class="text-muted" style="margin-top: 0.6rem">
+          🏨 地址：九龍旺角廣東道 1131 號（旺角港鐵站步行約 5–8 分鐘）
+        </p>
+      </section>
+    </main>
+
+    <!-- ============================================================= -->
+    <script>
+      (function () {
+        "use strict";
+
+        // ----- 菜單結構 （與之前相同，完整保留） -----
+        const menuStructure = [
+          {
+            id: "overview",
+            label: "🏨 酒店概覽",
+            section: "sec-overview",
+            type: "main",
+          },
+          {
+            id: "location",
+            label: "📍 位置與交通",
+            section: "sec-location",
+            type: "main",
+          },
+          {
+            id: "rooms",
+            label: "🛏️ 客房與套房",
+            section: "sec-rooms",
+            type: "main",
+          },
+          {
+            id: "facilities",
+            label: "🛎️ 設施",
+            section: "sec-facilities",
+            type: "main",
+            children: [
+              {
+                id: "fac-business",
+                label: "商務中心",
+                target: "sec-facilities",
+                anchor: "fac-business",
+              },
+              {
+                id: "fac-parking",
+                label: "停車場",
+                target: "sec-facilities",
+                anchor: "fac-parking",
+              },
+              {
+                id: "fac-forex",
+                label: "外幣兌換",
+                target: "sec-facilities",
+                anchor: "fac-forex",
+              },
+              {
+                id: "fac-travel",
+                label: "旅遊櫃檯",
+                target: "sec-facilities",
+                anchor: "fac-travel",
+              },
+              {
+                id: "fac-express",
+                label: "特快退房",
+                target: "sec-facilities",
+                anchor: "fac-express",
+              },
+              {
+                id: "fac-borrow",
+                label: "物品借用",
+                target: "sec-facilities",
+                anchor: "fac-borrow",
+              },
+              {
+                id: "fac-connecting",
+                label: "相連房間",
+                target: "sec-facilities",
+                anchor: "fac-connecting",
+              },
+              {
+                id: "fac-nonsmoke",
+                label: "非吸菸客房",
+                target: "sec-facilities",
+                anchor: "fac-nonsmoke",
+              },
+              {
+                id: "fac-accessible",
+                label: "無障礙設施",
+                target: "sec-facilities",
+                anchor: "fac-accessible",
+              },
+              {
+                id: "fac-accessible-room",
+                label: "無障礙客房",
+                target: "sec-facilities",
+                anchor: "fac-accessible",
+              },
+              {
+                id: "fac-accessible-wc",
+                label: "無障礙公共洗手間",
+                target: "sec-facilities",
+                anchor: "fac-accessible",
+              },
+              {
+                id: "fac-accessible-meeting",
+                label: "無障礙會議室",
+                target: "sec-facilities",
+                anchor: "fac-accessible",
+              },
+              {
+                id: "fac-accessible-parking",
+                label: "無障礙停車位",
+                target: "sec-facilities",
+                anchor: "fac-accessible",
+              },
+              {
+                id: "fac-braille",
+                label: "點字按鈕",
+                target: "sec-facilities",
+                anchor: "fac-accessible",
+              },
+              {
+                id: "fac-lift",
+                label: "升降機",
+                target: "sec-facilities",
+                anchor: "fac-accessible",
+              },
+            ],
+          },
+          {
+            id: "services",
+            label: "🛎️ 服務",
+            section: "sec-services",
+            type: "main",
+            children: [
+              {
+                id: "svc-business",
+                label: "商務中心",
+                target: "sec-services",
+                anchor: "svc-business",
+              },
+              {
+                id: "svc-forex",
+                label: "外幣兌換",
+                target: "sec-services",
+                anchor: "svc-forex",
+              },
+              {
+                id: "svc-laundry",
+                label: "洗衣服務",
+                target: "sec-services",
+                anchor: "svc-laundry",
+              },
+              {
+                id: "svc-travel",
+                label: "旅遊櫃檯",
+                target: "sec-services",
+                anchor: "svc-travel",
+              },
+              {
+                id: "svc-express",
+                label: "特快退房",
+                target: "sec-services",
+                anchor: "svc-express",
+              },
+              {
+                id: "svc-borrow",
+                label: "物品借用",
+                target: "sec-services",
+                anchor: "svc-borrow",
+              },
+              {
+                id: "svc-broadcast",
+                label: "廣播系統",
+                target: "sec-services",
+                anchor: "svc-broadcast",
+              },
+            ],
+          },
+          {
+            id: "policy",
+            label: "📋 入住政策與實用信息",
+            section: "sec-policy",
+            type: "main",
+          },
+          {
+            id: "contact",
+            label: "📞 聯繫方式",
+            section: "sec-contact",
+            type: "main",
+          },
+        ];
+
+        // ----- 生成側邊欄菜單 -----
+        const container = document.getElementById("sideMenuContainer");
+        container.innerHTML = "";
+
+        // 用來記錄按鈕 id 與 DOM 的對應
+        const btnMap = {};
+
+        function buildSideMenu(items, depth) {
+          items.forEach((item, idx) => {
+            // 主按鈕
+            const btn = document.createElement("button");
+            btn.className = "side-btn";
+            if (depth > 0) btn.classList.add("sub");
+            btn.textContent = item.label;
+            btn.dataset.section = item.section || "";
+            btn.dataset.anchor = item.anchor || "";
+            btn.dataset.target = item.target || "";
+            btn.dataset.id = item.id;
+            btn.id = "side-" + item.id;
+
+            btn.addEventListener("click", function (e) {
+              const sectionId = this.dataset.section;
+              const anchorId = this.dataset.anchor;
+              const targetId = this.dataset.target;
+
+              let targetSection = sectionId || targetId;
+              if (targetSection) {
+                showSection(targetSection);
+                if (anchorId) {
+                  setTimeout(() => {
+                    const card = document.getElementById(anchorId);
+                    if (card) {
+                      card.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center",
+                      });
+                      card.style.transition = "background 0.4s";
+                      card.style.background = "#f3ede6";
+                      setTimeout(() => {
+                        card.style.background = "";
+                      }, 800);
+                    }
+                  }, 150);
+                }
+              }
+
+              // 更新 active 狀態
+              document
+                .querySelectorAll(".side-btn")
+                .forEach((b) => b.classList.remove("active"));
+              this.classList.add("active");
+              // 若有父按鈕，也高亮 (針對子項)
+              const parentId = this.dataset.id;
+              // 找到所屬父項 (如果存在)
+              for (let p of menuStructure) {
+                if (p.children) {
+                  for (let c of p.children) {
+                    if (c.id === parentId) {
+                      const parentBtn = document.getElementById("side-" + p.id);
+                      if (parentBtn) parentBtn.classList.add("active");
+                    }
+                  }
+                }
+              }
+            });
+
+            container.appendChild(btn);
+            btnMap[item.id] = btn;
+
+            // 如果有 children，直接加入（同層級，但加上 sub 樣式）
+            if (item.children && item.children.length > 0) {
+              // 可選加上分隔線（視覺群組），此處不加，直接列出子項
+              item.children.forEach((child) => {
+                const childBtn = document.createElement("button");
+                childBtn.className = "side-btn sub";
+                childBtn.textContent = child.label;
+                childBtn.dataset.section = child.target || "";
+                childBtn.dataset.anchor = child.anchor || "";
+                childBtn.dataset.target = child.target || "";
+                childBtn.dataset.id = child.id;
+                childBtn.id = "side-" + child.id;
+
+                childBtn.addEventListener("click", function (e) {
+                  const sectionId = this.dataset.section;
+                  const anchorId = this.dataset.anchor;
+                  if (sectionId) {
+                    showSection(sectionId);
+                    if (anchorId) {
+                      setTimeout(() => {
+                        const card = document.getElementById(anchorId);
+                        if (card) {
+                          card.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center",
+                          });
+                          card.style.transition = "background 0.4s";
+                          card.style.background = "#f3ede6";
+                          setTimeout(() => {
+                            card.style.background = "";
+                          }, 800);
+                        }
+                      }, 150);
+                    }
+                  }
+                  document
+                    .querySelectorAll(".side-btn")
+                    .forEach((b) => b.classList.remove("active"));
+                  this.classList.add("active");
+                  // 高亮父按鈕
+                  const parentBtn = document.getElementById("side-" + item.id);
+                  if (parentBtn) parentBtn.classList.add("active");
+                });
+
+                container.appendChild(childBtn);
+                btnMap[child.id] = childBtn;
+              });
+            }
+          });
+        }
+
+        buildSideMenu(menuStructure, 0);
+
+        // ----- 顯示指定 section -----
+        function showSection(sectionId) {
+          document
+            .querySelectorAll(".section")
+            .forEach((el) => el.classList.remove("active"));
+          const target = document.getElementById(sectionId);
+          if (target) {
+            target.classList.add("active");
+          } else {
+            // fallback
+            document.getElementById("sec-overview").classList.add("active");
+          }
+        }
+
+        // ----- 預設顯示「酒店概覽」 -----
+        const defaultBtn = document.getElementById("side-overview");
+        if (defaultBtn) {
+          defaultBtn.classList.add("active");
+          showSection("sec-overview");
+        } else {
+          showSection("sec-overview");
+        }
+
+        // ----- 若點擊子項，且螢幕較窄時，捲動到頂部 (友善) -----
+        document.querySelectorAll(".side-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            if (window.innerWidth < 820) {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          });
+        });
+
+        // ----- Hash 支援 -----
+        window.addEventListener("hashchange", function () {
+          const hash = window.location.hash.replace("#", "");
+          if (hash) {
+            const btn = document.getElementById("side-" + hash);
+            if (btn) btn.click();
+          }
+        });
+        if (window.location.hash) {
+          const hash = window.location.hash.replace("#", "");
+          const btn = document.getElementById("side-" + hash);
+          if (btn) setTimeout(() => btn.click(), 100);
+        }
+
+        console.log("✅ 旺角薈賢居 側邊欄版本載入完成");
+      })();
+    </script>
+  </body>
+</html>
